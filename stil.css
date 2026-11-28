@@ -1,0 +1,73 @@
+:root {
+  --ton: 71;
+  --ana: hsl(var(--ton) 60% 35%);
+  --zemin: #f7f9f4;
+  --metin: #243024;
+  --kenar: #cbd5c5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--metin);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header, main, footer {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+header, footer {
+  padding-block: 1.5rem;
+}
+
+main {
+  padding-block: 1rem 3rem;
+}
+
+section + section {
+  margin-top: 3rem;
+}
+
+h1, h2, a {
+  color: var(--ana);
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: .25rem;
+}
+
+input:not([type="checkbox"]), select {
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid var(--kenar);
+  border-radius: .3rem;
+  font: inherit;
+}
+
+button {
+  padding: .7rem 1rem;
+  border: 0;
+  border-radius: .4rem;
+  background: var(--ana);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}

@@ -44,6 +44,23 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+function filtreleVeCiz() {
+  const secilenAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const sonuc = ilanlar.filter((ilan) => {
+    const alanUyuyor = !secilenAlan || ilan.alan === secilenAlan;
+    const metin = `${ilan.pozisyon} ${ilan.firma}`.toLocaleLowerCase("tr");
+    const aramaUyuyor = !aranan || metin.includes(aranan);
+    return alanUyuyor && aramaUyuyor;
+  });
+
+  ciz(sonuc);
+}
+
+$("#alan").addEventListener("change", filtreleVeCiz);
+$("#arama").addEventListener("input", filtreleVeCiz);
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -54,7 +71,7 @@ async function baslat() {
     
     ilanlar = await yanit.json();
 
-    ciz(ilanlar);
+    filtreleVeCiz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
